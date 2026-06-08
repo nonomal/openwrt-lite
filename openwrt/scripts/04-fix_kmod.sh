@@ -62,7 +62,7 @@ curl -s https://$mirror/openwrt/patch/packages-patches/v4l2loopback/100-fix-buil
 # openvswitch
 sed -i '/ovs_kmod_openvswitch_depends/a\\t\ \ +kmod-sched-act-sample \\' feeds/packages/net/openvswitch/Makefile
 
-# ubootenv-nvram - 6.11 (openwrt-23.05.5)
+# ubootenv-nvram - 6.11 (openwrt-23.05)
 mkdir -p package/kernel/ubootenv-nvram/patches
 curl -s https://$mirror/openwrt/patch/packages-patches/ubootenv-nvram/010-make-ubootenv_remove-return-void-for-linux-6.11.patch > package/kernel/ubootenv-nvram/patches/010-make-ubootenv_remove-return-void-for-linux-6.11.patch
 
@@ -86,11 +86,15 @@ curl -s https://$mirror/openwrt/patch/packages-patches/xtables-addons/900-mconfi
 
 # dahdi-linux
 rm -rf feeds/telephony/libs/dahdi-linux
-git clone https://$github/pmkol/telephony_libs_dahdi-linux feeds/telephony/libs/dahdi-linux --depth 1
+git clone https://$github/apadpro/telephony_libs_dahdi-linux feeds/telephony/libs/dahdi-linux --depth 1
 
 # routing - batman-adv
 rm -rf feeds/routing/batman-adv
 cp -a ../master/routing/batman-adv feeds/routing/batman-adv
+mkdir -p feeds/routing/batman-adv/patches
+curl -s https://$mirror/openwrt/patch/packages-patches/batman-adv/0002-Revert-batman-adv-Switch-to-linux-array_size.h.patch > feeds/routing/batman-adv/patches/0002-Revert-batman-adv-Switch-to-linux-array_size.h.patch
+curl -s https://$mirror/openwrt/patch/packages-patches/batman-adv/0003-Revert-batman-adv-move-asm-unaligned.h-to-linux-unal.patch > feeds/routing/batman-adv/patches/0003-Revert-batman-adv-move-asm-unaligned.h-to-linux-unal.patch
+sed -i '/#include <linux\/types.h>/a \\n#if LINUX_VERSION_IS_LESS(6, 10, 0)\n#define __counted_by_be(member)\n#endif /* LINUX_VERSION_IS_LESS(6, 10, 0) */' feeds/routing/batman-adv/src/compat-hacks.h
 
 if [ "$KERNEL_CLANG_LTO" = "y" ]; then
     # netatop

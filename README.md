@@ -1,11 +1,29 @@
 # OpenWrt Lite 23.05
 
+### End of Life ：
+- 由于 OpenWRT 25.12 内核已高于6.11版本，该项目已停止维护
+- 软件源将在2026年4月20日后停止维护，届时将无法通过软件源在线升级部分插件
+- 用户可以继续使用本项目编译 OpenWRT 23.05 及支持该版本的最新插件
+
+#### CVE-2026-31431 漏洞修复方法：
+执行以下命令
+```
+sed -i '/^algif_aead/ s/^/#/' /etc/modules.d/09-crypto-user
+rmmod algif_aead
+mv /lib/modules/6.11.11/algif_aead.ko /lib/modules/6.11.11/algif_aead.ko.bak
+```
+
+---
+
 ### 基于原生 OpenWrt 优化的固件，提供高效、稳定的使用体验
 该项目使用自动构建的扩展软件源，优化、修复官方插件，补充官方源中未包含的常用插件
 
 仅需安装、配置一次，后续升级无需重新刷写、配置固件
 
 欢迎加入交流群：[Infinity Nikki](https://t.me/+xqUr1lp9FD0xZDM1)
+
+#### 固件下载：
+https://github.com/pmkol/openwrt-lite/releases
 
 #### 固件下载：
 https://github.com/pmkol/openwrt-lite/releases
@@ -139,7 +157,7 @@ Ext4：固件文件名带有 “ext4”，Ext4 文件系统具备整个分区可
   # 1、下载最新 Releases 固件并通过 SD 卡启动
   # 2、使用 FileZilla 等工具上传一份固件到 /tmp 目录，或通过终端 wget 在线下载固件到 /tmp 目录
   # 3、使用内建命令写入固件到 eMMC 存储（请根据实际文件名称与路径）
-  emmc-install /tmp/openwrt-23.05.5-rockchip-armv8-friendlyarm_nanopi-r5s-ext4-sysupgrade.img.gz
+  emmc-install /tmp/openwrt-23.05.6-rockchip-armv8-friendlyarm_nanopi-r5s-ext4-sysupgrade.img.gz
   ```
 
 ---------------
